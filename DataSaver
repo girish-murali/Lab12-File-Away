@@ -1,0 +1,52 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class DataSaver {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        ArrayList<String> records = new ArrayList<>();
+        int id = 1;
+
+        while (true) {
+            System.out.print("First Name: ");
+            String first = in.nextLine();
+
+            System.out.print("Last Name: ");
+            String last = in.nextLine();
+
+            String idNum = String.format("%06d", id);
+
+            System.out.print("Email: ");
+            String email = in.nextLine();
+
+            System.out.print("Year of Birth: ");
+            String yob = in.nextLine();
+
+            String record = first + "," + last + "," + idNum + "," + email + "," + yob;
+            records.add(record);
+
+            id++;
+
+            System.out.print("Add another record? (Y/N): ");
+            String again = in.nextLine();
+            if (!again.equalsIgnoreCase("Y")) break;
+        }
+
+        System.out.print("Enter filename (with .csv): ");
+        String fileName = in.nextLine();
+
+        try {
+            FileWriter fw = new FileWriter("src/" + fileName);
+            for (String r : records) {
+                fw.write(r + "\n");
+            }
+            fw.close();
+        } catch (IOException e) {
+            System.out.println("Error writing file.");
+        }
+
+        System.out.println("File saved to src directory.");
+    }
+}
